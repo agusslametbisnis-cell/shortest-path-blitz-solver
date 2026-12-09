@@ -133,12 +133,16 @@ def main(argv):
         # Local use: main.py <input.in> <output.out>
         solve(argv[1], argv[2])
         return
-    in_dir = "/input"
+    # In the grading sandbox /input and /output are mounts; under the
+    # process driver they are handed over as MAKEFUN_INPUT_DIR /
+    # MAKEFUN_OUTPUT_DIR instead (same names the house scorer uses).
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = sorted(os.listdir(in_dir))
     in_name = names[0]
     in_path = os.path.join(in_dir, in_name)
     stem = in_name[:-3] if in_name.endswith(".in") else in_name
-    solve(in_path, os.path.join("/output", stem + ".out"))
+    solve(in_path, os.path.join(out_dir, stem + ".out"))
 
 
 if __name__ == "__main__":
